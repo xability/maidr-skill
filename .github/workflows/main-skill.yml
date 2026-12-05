@@ -69,6 +69,19 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          # GitHub answers a release call with a 5xx now and then: on 1 Dec the
+          # asset upload got "HTTP 502: Server Error" and the run failed, though
+          # the next hour's run went through. The upload, the edit and the
+          # download below are safe to repeat, so each is retried a few times.
+          retry() {
+            local attempt
+            for attempt in 1 2 3 4; do
+              "$@" && return 0
+              [ "$attempt" -lt 4 ] || return 1
+              echo "Attempt $attempt failed: $*; retrying in $((attempt * 15))s." >&2
+              sleep $((attempt * 15))
+            done
+          }
           sha=$(git rev-parse HEAD)
           current=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq '.object.sha')
           if [ "$sha" != "$current" ]; then
@@ -110,9 +123,9 @@ jobs:
               --verify-tag --prerelease --latest=false --title 'MAIDR skill: latest main' \
               --notes-file "$RUNNER_TEMP/main-skill-notes.md"
           else
-            gh release upload main-skill dist/maidr-skill.zip \
+            retry gh release upload main-skill dist/maidr-skill.zip \
               dist/maidr-skill.zip.sha256 dist/maidr-skill.provenance.json --clobber
-            gh release edit main-skill --prerelease --latest=false --draft=false \
+            retry gh release edit main-skill --prerelease --latest=false --draft=false \
               --title 'MAIDR skill: latest main' --notes-file "$RUNNER_TEMP/main-skill-notes.md"
           fi
           # Verify the novice-facing direct URL, not just the upload command.
@@ -120,8 +133,8 @@ jobs:
           curl --fail --location --silent --show-error --retry 5 --retry-all-errors \
             --retry-delay 2 "$url" --output "$RUNNER_TEMP/downloaded-maidr-skill.zip"
           cmp dist/maidr-skill.zip "$RUNNER_TEMP/downloaded-maidr-skill.zip"
-          gh release download main-skill --pattern 'maidr-skill.provenance.json' \
-            --pattern 'maidr-skill.zip.sha256' --dir "$RUNNER_TEMP/verified-main-skill"
+          retry gh release download main-skill --pattern 'maidr-skill.provenance.json' \
+            --pattern 'maidr-skill.zip.sha256' --dir "$RUNNER_TEMP/verified-main-skill" --clobber
           cmp dist/maidr-skill.provenance.json "$RUNNER_TEMP/verified-main-skill/maidr-skill.provenance.json"
           cmp dist/maidr-skill.zip.sha256 "$RUNNER_TEMP/verified-main-skill/maidr-skill.zip.sha256"
           {
