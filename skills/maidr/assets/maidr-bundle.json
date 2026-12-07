@@ -1,14 +1,14 @@
 {
   "name": "maidr",
-  "version": "4.18.1",
+  "version": "5.0.0",
   "license": "MIT",
-  "source": "https://cdn.jsdelivr.net/npm/maidr@4.18.1/dist/",
-  "registry": "https://registry.npmjs.org/maidr/4.18.1",
-  "retrieved": "2026-11-23",
+  "source": "https://cdn.jsdelivr.net/npm/maidr@5.0.0/dist/",
+  "registry": "https://registry.npmjs.org/maidr/5.0.0",
+  "retrieved": "2026-12-07",
   "files": {
     "maidr.js": {
-      "sha256": "5fe856f496f2f9174ecd1316340818679b5186311f66e3ee50c8933907f2aeca",
-      "bytes": 2120379
+      "sha256": "b2c9f928c8cba9db1c105486eea2afdcfef466a6ceca9c22648e560151ef4efc",
+      "bytes": 2137330
     },
     "maidr-math.css": {
       "sha256": "78638272067896116edd42a4e4ee0ae6b67312ec4dcb54bc80795ded108a9f90",
@@ -16,7 +16,7 @@
     }
   },
   "cdn": {
-    "jsdelivr": "https://cdn.jsdelivr.net/npm/maidr@4.18.1/dist/maidr.js",
-    "cdnjs": "https://cdnjs.cloudflare.com/ajax/libs/maidr/4.18.1/maidr.min.js"
+    "jsdelivr": "https://cdn.jsdelivr.net/npm/maidr@5.0.0/dist/maidr.js",
+    "cdnjs": "https://cdnjs.cloudflare.com/ajax/libs/maidr/5.0.0/maidr.min.js"
   }
 }
