@@ -122,13 +122,26 @@ jobs:
               assert re.fullmatch(r"[0-9a-f]{64}", up["sha256"]), "upstream archive sha256 is malformed"
               assert up["archive"].endswith(".zip"), "upstream archive is not the vendor's zip"
           assert meta["module"] in meta["files"], "the SDK module is not listed"
-          for name in ("liblouis.js", "liblouis.wasm", "liblouis.data"):
+          # The SDK's tactile engine now loads its own WASM and liblouis tables.
+          # Keep checking the engine, its data, and its redistribution notices.
+          assets = (
+              "ttb-engine.mjs",
+              "ttb-engine.wasm",
+              "liblouis.wasm",
+              "liblouis-tables.data",
+              "LIBLOUIS-COPYING.LESSER",
+              "MORPHOBR-NOTICE.txt",
+              "build-manifest.json",
+          )
+          for name in assets:
               assert meta["assetDir"] + name in meta["files"], f"{name} is not listed"
           for name, info in meta["files"].items():
               assert info["bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", info["sha256"]), name
               if "md5" in info:
                   assert re.fullmatch(r"[0-9a-f]{32}", info["md5"]), f"{name}: md5 is malformed"
-          assert meta["files"][meta["assetDir"] + "liblouis.data"]["bytes"] == 13751594, "liblouis.data is not the intact size"
+          # The loader uses byte offsets into the table bundle: reject a truncated pin.
+          tables = meta["files"][meta["assetDir"] + "liblouis-tables.data"]
+          assert tables["bytes"] == 9_503_140, "liblouis-tables.data is not the intact size"
           print(f"dotpad sdk pin {meta['version']} @ {meta['commit'][:7]} ok")
           EOF
 
