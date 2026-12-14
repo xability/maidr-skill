@@ -4,7 +4,7 @@ description: "Make every chart or data visualization accessible to blind and low
 license: MIT
 metadata:
   author: xability
-  version: "0.2.6"
+  version: "1.0.0"
   maidr-js-version: "5.1.0"
   homepage: https://maidr.ai
   source: https://github.com/xability/maidr-skill

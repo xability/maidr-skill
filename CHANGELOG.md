@@ -1,3 +1,21 @@
+# [1.0.0](https://github.com/xability/maidr-skill/compare/v0.2.6...v1.0.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **bundle:** vendor maidr.js 5.0.0 ([7baaf04](https://github.com/xability/maidr-skill/commit/7baaf041f59241c9de7255897d213045b8e93d6f))
+* **bundle:** vendor maidr.js 5.1.0 ([31f07c1](https://github.com/xability/maidr-skill/commit/31f07c1217e1497674ba67f9ffc78445a62bb712))
+
+
+### chore
+
+* relicense under MIT ([#43](https://github.com/xability/maidr-skill/issues/43)) ([a82a713](https://github.com/xability/maidr-skill/commit/a82a713c9cb6c98354c9dbc1bb416e488daf9540))
+
+
+### BREAKING CHANGES
+
+* maidr-skill is now licensed under the MIT License instead of GPL-3.0.
+
 ## [0.2.6](https://github.com/xability/maidr-skill/compare/v0.2.5...v0.2.6) (2026-11-23)
 
 
