@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/xability/maidr-skill/compare/v1.0.0...v1.0.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **bundle:** vendor maidr.js 5.2.0 ([e51ccc8](https://github.com/xability/maidr-skill/commit/e51ccc8d432791b871dee8034a337da9e50eea74))
+
 # [1.0.0](https://github.com/xability/maidr-skill/compare/v0.2.6...v1.0.0) (2026-12-14)
 
 
